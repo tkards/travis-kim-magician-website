@@ -1816,19 +1816,14 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	border-radius:0;
 	display:block;
 }
-.recognition-card-media-poster{
-	background:linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(12,14,18,0.92) 100%);
-}
-.recognition-card-media img.recognition-image-poster{
-	object-fit:contain;
-	object-position:center;
-	padding:clamp(0.2rem,0.45vw,0.45rem);
-}
 .recognition-card-media img.recognition-image-magiccastle{
 	object-position:50% 42%;
 }
 .recognition-card-media img.recognition-image-haunted{
 	object-position:50% 42%;
+}
+.recognition-card-media img.recognition-image-bumbershoot{
+	object-position:50% 40%;
 }
 .recognition-card-media img.recognition-image-voila{
 	object-position:53% 40%;
@@ -1863,53 +1858,159 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	text-shadow:0 2px 8px rgba(0,0,0,.45);
 }
 .recognition-clients-payoff{
-	margin:2rem auto 0;
+	--logo-section-scale:1.2;
+	margin:calc(2rem * var(--logo-section-scale)) auto 0;
 	padding:0 0.3rem;
 	text-align:center;
 }
 .recognition-clients-rule{
-	width:min(100%, 64rem);
+	width:min(100%, calc(64rem * var(--logo-section-scale)));
 	height:1px;
 	margin:0 auto;
 	background:linear-gradient(90deg, rgba(210,177,114,0) 0%, rgba(210,177,114,0.95) 18%, rgba(210,177,114,0.95) 82%, rgba(210,177,114,0) 100%);
 }
 .recognition-clients-kicker{
-	margin:0.8rem 0 0;
+	margin:calc(0.8rem * var(--logo-section-scale)) 0 0;
 	font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
-	font-size:clamp(0.62rem,0.9vw,0.78rem);
+	font-size:calc(clamp(0.62rem,0.9vw,0.78rem) * var(--logo-section-scale));
 	font-weight:700;
 	letter-spacing:0.22em;
 	text-transform:uppercase;
 	color:#d2b172;
 	text-shadow:0 2px 8px rgba(0,0,0,.45);
 }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+	.recognition-clients-kicker{
+		width:fit-content;
+		margin-left:auto;
+		margin-right:auto;
+		background:linear-gradient(90deg, #d2b172, #f3dfaa, #d2b172);
+		background-clip:text;
+		-webkit-background-clip:text;
+		-webkit-text-fill-color:transparent;
+		text-shadow:none;
+	}
+}
 .recognition-clients-logos{
 	display:flex;
 	align-items:center;
 	justify-content:center;
 	flex-wrap:wrap;
-	gap:clamp(0.7rem,1.2vw,1.3rem);
-	margin:0.9rem auto 0;
-	width:min(100%, 66rem);
+	gap:calc(0.8rem * var(--logo-section-scale)) calc(1rem * var(--logo-section-scale));
+	margin:calc(0.9rem * var(--logo-section-scale)) auto 0;
+	width:min(100%, calc(66rem * var(--logo-section-scale)));
 }
-.recognition-clients-logos img{
-	height:clamp(33px,3.3vw,51px);
-	width:auto;
+.recognition-logo{
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	width:calc(120px * var(--logo-section-scale));
+	height:calc(40px * var(--logo-section-scale));
+	overflow:hidden;
+}
+.recognition-logo img{
+	width:100%;
+	height:100%;
 	object-fit:contain;
-	opacity:0.95;
-	filter:brightness(1.06);
+	transform:scale(var(--logo-scale, 1));
+	opacity:0.8;
+	filter:brightness(0) invert(1);
+	transition:opacity .2s ease;
 }
-.recognition-clients-line{
-	margin:0.75rem 0 0;
+.recognition-logo:hover img{opacity:1}
+.recognition-logo-amazon img,
+.recognition-logo-sonos img{
+	flex:none;
+	height:auto;
+}
+.recognition-logo-amazon{--logo-scale:1.2;overflow:visible}
+.recognition-logo-amazon img{transform:translateY(9%) scale(var(--logo-scale))}
+.recognition-logo-sonos{--logo-scale:1.12}
+.recognition-logo-fred-hutch{width:calc(88.4px * var(--logo-section-scale));height:calc(59.8px * var(--logo-section-scale));--logo-scale:1.1;overflow:visible}
+.recognition-logo-fred-hutch img{flex:none;width:auto}
+.recognition-logo-card-kingdom{width:calc(140px * var(--logo-section-scale))}
+.recognition-logo-card-kingdom img{opacity:0.95}
+.recognition-logo-fremont{
+	width:calc(66px * var(--logo-section-scale));
+	height:auto;
+	flex-direction:column;
+	overflow:visible;
+	--logo-scale:1.1;
+}
+.recognition-logo-fremont img{
+	flex:none;
+	height:calc(46px * var(--logo-section-scale));
+	filter:grayscale(1) brightness(1.7);
+}
+.recognition-logo-bouldering{width:calc(48px * var(--logo-section-scale))}
+.recognition-logo-pilchuck{
+	width:calc(104px * var(--logo-section-scale));
+	height:auto;
+	min-height:calc(52px * var(--logo-section-scale));
+	flex-direction:column;
+	overflow:visible;
+}
+.recognition-logo-label{
 	font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
-	font-size:clamp(0.72rem,0.96vw,0.92rem);
-	font-weight:500;
-	letter-spacing:0.11em;
-	line-height:1.4;
-	text-transform:uppercase;
-	color:rgba(243,238,228,0.95);
-	text-shadow:0 2px 8px rgba(0,0,0,.4);
-	text-wrap:balance;
+	font-size:calc(0.48rem * var(--logo-section-scale));
+	line-height:1.1;
+	color:rgba(255,255,255,0.8);
+}
+.recognition-logo-pilchuck img{
+	flex:none;
+	height:calc(34px * var(--logo-section-scale));
+	transform:scale(1.55);
+}
+.recognition-venues-kicker{
+	margin-top:calc(1.6rem * var(--logo-section-scale));
+	font-size:calc(clamp(0.55rem,0.8vw,0.68rem) * var(--logo-section-scale));
+}
+.recognition-venues-logos .recognition-logo{
+	width:calc(110px * var(--logo-section-scale));
+	height:calc(34px * var(--logo-section-scale));
+}
+.recognition-venues-logos .recognition-logo img{opacity:0.7}
+.recognition-venues-logos .recognition-logo-magic-castle,
+.recognition-venues-logos .recognition-logo-bumbershoot,
+.recognition-venues-logos .recognition-logo-pike-place,
+.recognition-venues-logos .recognition-logo-haunted{
+	height:calc(42px * var(--logo-section-scale));
+}
+.recognition-venues-logos .recognition-logo-magic-castle{
+	height:calc(62.4px * var(--logo-section-scale));
+	overflow:visible;
+}
+.recognition-logo-magic-castle img{
+	flex:none;
+	width:auto;
+}
+.recognition-venues-logos .recognition-logo-haunted{width:calc(130px * var(--logo-section-scale))}
+.recognition-venues-logos .recognition-logo-magic-castle img,
+.recognition-venues-logos .recognition-logo-bumbershoot img,
+.recognition-venues-logos .recognition-logo-pike-place img,
+.recognition-venues-logos .recognition-logo-haunted img{opacity:0.85}
+.recognition-venues-logos .recognition-logo:hover img{opacity:1}
+.recognition-logo-magic-castle{--logo-scale:1.25}
+.recognition-logo-pike-place img{
+	flex:none;
+	width:min(100%, calc(104px * var(--logo-section-scale)));
+	height:auto;
+}
+.recognition-logo-haunted{--logo-scale:1.1}
+@media (max-width: 600px) {
+	.recognition-clients-logos{
+		display:grid;
+		grid-template-columns:repeat(2,minmax(0,1fr));
+		justify-items:center;
+	}
+	.recognition-logo,
+	.recognition-venues-logos .recognition-logo{
+		width:80%;
+		max-width:calc(110px * var(--logo-section-scale));
+	}
+	.recognition-clients-logos .recognition-logo:last-child:nth-child(2n + 1){
+		grid-column:1 / -1;
+	}
 }
 .reviews-section{
 	width:min(100%, 1240px);
@@ -2210,29 +2311,22 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	}
 
 	.recognition-clients-payoff {
-		margin-top: 1.1rem;
+		margin-top: calc(1.1rem * var(--logo-section-scale));
 	}
 
 	.recognition-clients-kicker {
-		margin-top: 0.62rem;
-		font-size: clamp(0.4rem, 0.85vw, 0.56rem);
+		margin-top: calc(0.62rem * var(--logo-section-scale));
+		font-size: calc(0.68rem * var(--logo-section-scale));
 		letter-spacing: 0.14em;
 	}
 
 	.recognition-clients-logos {
-		margin-top: 0.55rem;
-		gap: 0.4rem;
+		margin-top: calc(0.7rem * var(--logo-section-scale));
 	}
 
-	.recognition-clients-logos img {
-		height: clamp(18px, 2.2vw, 30px);
-	}
-
-	.recognition-clients-line {
-		margin-top: 0.5rem;
-		font-size: clamp(0.38rem, 0.9vw, 0.58rem);
-		letter-spacing: 0.08em;
-		line-height: 1.3;
+	.recognition-venues-kicker {
+		margin-top: calc(1.5rem * var(--logo-section-scale));
+		font-size: calc(0.58rem * var(--logo-section-scale));
 	}
 
 	.reviews-section {
@@ -2408,13 +2502,6 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 
 	.recognition-card-media img.recognition-image-voila {
 		object-position: 52% 35%;
-	}
-
-	.recognition-card-media img.recognition-image-poster {
-		object-fit: contain;
-		object-position: center;
-		background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(12,14,18,0.92) 100%);
-		padding: clamp(0.28rem, 0.7vw, 0.5rem);
 	}
 
 	.recognition-featured-title,
