@@ -1669,6 +1669,7 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 }
 .experience-photo-card{
 	position:relative;
+	width:100%;
 	overflow:hidden;
 }
 .experience-photo-card img{
