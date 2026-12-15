@@ -35,7 +35,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1920 / 1226;
+  aspect-ratio: 1920 / 947;
   object-fit: contain;
 }
 
@@ -112,7 +112,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: 1.5rem 1rem;
+  gap: 1.5rem 3.5rem;
   margin-top: 1.8rem;
 }
 
@@ -122,10 +122,6 @@
   align-items: center;
   height: 54px;
   color: #ddd;
-}
-
-.corporate-logo:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
 }
 
 .corporate-logo img {
@@ -138,6 +134,71 @@
   transition: filter .2s ease, opacity .2s ease;
 }
 
+.corporate-logo-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  grid-column: 1 / -1;
+  gap: 1.5rem 3.5rem;
+}
+
+.corporate-logo-row .corporate-logo {
+  flex-direction: column;
+  justify-content: flex-start;
+  width: 135px;
+  max-width: calc((100% - 3.5rem) / 2);
+  height: auto;
+}
+
+.corporate-logo-row img {
+  height: 54px;
+  transform: scale(1.1);
+}
+
+.corporate-logo-row .corporate-logo-sbp img {
+  transform: scale(1.2);
+}
+
+.corporate-logo-row span {
+  margin-top: .5rem;
+  font-size: .75rem;
+  line-height: 1.25;
+}
+
+.corporate-logo-fremont span {
+  transform: translateX(8px);
+}
+
+.corporate-logo-atlassian,
+.corporate-logo-fred {
+  height: 80px;
+}
+
+.corporate-logo-atlassian img,
+.corporate-logo-fred img {
+  max-height: 80px;
+}
+
+.corporate-logo-meta img {
+  width: 130%;
+  max-width: 170px;
+  flex-shrink: 0;
+}
+
+.corporate-logo-amazon img {
+  transform: translate(10px, 5px);
+}
+
+.corporate-logo-blue-origin img {
+  transform: translateX(8px);
+}
+
+.corporate-logo-card-kingdom img {
+  width: 145%;
+  max-width: 230px;
+  flex-shrink: 0;
+}
+
 .corporate-logo:hover img {
   filter: none;
   opacity: 1;
@@ -146,6 +207,15 @@
 .corporate-section {
   padding-block: 5rem;
   scroll-margin-top: 1rem;
+}
+
+#experience-title {
+  text-align: center;
+}
+
+.corporate-how-section {
+  padding-top: calc(5rem / 3);
+  padding-bottom: 2.5rem;
 }
 
 .corporate-section-alt {
@@ -191,18 +261,24 @@
   margin-bottom: 0;
 }
 
-.corporate-benefit h3 {
+.corporate-benefit h3,
+.corporate-price-card h3,
+.corporate-includes h3 {
   margin: .5rem 0;
   color: #fff;
   font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-size: 2.25rem;
   font-weight: 500;
   line-height: 1.1;
+  text-align: center;
 }
 
-.corporate-benefit p {
+.corporate-benefit p,
+.corporate-price-card p:not(.corporate-price) {
+  margin-top: .5rem;
   font-size: 1.2rem;
   line-height: 1.65;
+  text-align: center;
 }
 
 .corporate-benefit img {
@@ -212,7 +288,18 @@
   aspect-ratio: 3 / 2;
   margin-bottom: 1rem;
   object-fit: cover;
-  border-radius: 8px;
+}
+
+.corporate-how {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.corporate-how-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .corporate-lead {
@@ -221,7 +308,9 @@
 }
 
 .corporate-highlight {
-  margin: 3rem 0 0;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 760px);
   padding: clamp(1.5rem, 4vw, 2.8rem);
   border: 1px solid #a68a58;
 }
@@ -241,20 +330,14 @@
   font-size: 1.2rem;
 }
 
-.corporate-price-display {
-  margin: 1rem 0 0;
-  color: #e3c891;
-  font-family: "Cormorant Garamond", "Times New Roman", serif;
-  font-size: clamp(3.2rem, 8vw, 5rem);
-  line-height: 1;
-}
-
-.corporate-price-display span {
-  font: 400 1rem Inter, system-ui, sans-serif;
-  color: #d6d2cb;
+#pricing {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+  text-align: center;
 }
 
 .corporate-pricing-grid {
+  grid-auto-rows: 1fr;
   margin-top: 2.5rem;
 }
 
@@ -262,26 +345,37 @@
   position: relative;
 }
 
+.corporate-price-card,
+.corporate-review {
+  border-color: rgba(255, 255, 255, .12);
+  background: #111419;
+}
+
 .corporate-price-featured {
   border-color: #d2b172;
-  background: #211e19;
 }
 
 .corporate-badge {
-  display: inline-block;
-  padding: .25rem .6rem;
-  background: #d2b172;
-  color: #14110b;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  padding: .25rem .8rem;
+  border: 1px solid #d2b172;
+  border-radius: 999px;
+  background: #111419;
+  color: #d2b172;
   font-size: .7rem;
   font-weight: 700;
-  letter-spacing: .06em;
+  letter-spacing: .12em;
   text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
 }
 
 .corporate-card .corporate-price {
   margin: .8rem 0;
   color: #fff;
-  font: 500 2.5rem/1 "Cormorant Garamond", "Times New Roman", serif;
+  font: 500 3.2rem/1 "Cormorant Garamond", "Times New Roman", serif;
 }
 
 .corporate-includes {
@@ -290,7 +384,10 @@
 
 .corporate-includes ul {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .55rem 2rem;
+  max-width: 700px;
+  margin: 1rem auto 0;
   padding: 0;
   list-style: none;
   color: #d6d2cb;
@@ -302,56 +399,99 @@
   color: #d2b172;
 }
 
+.corporate-includes li:last-child {
+  grid-column: 1 / -1;
+}
+
 .corporate-note {
-  margin: .35rem 0;
-  color: #c6c1b8;
+  margin: 1.5rem 0 0;
+  color: rgba(243, 238, 228, .6);
   font-size: .88rem;
+}
+
+.corporate-testimonials {
+  padding-top: 1.25rem;
+  text-align: center;
+}
+
+.corporate-review-grid {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.corporate-review:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
 }
 
 .corporate-review .corporate-stars {
   margin: 0 0 1rem;
-  color: #e3c891;
+  color: #d2b172;
+  font-size: .85rem;
   letter-spacing: .12em;
 }
 
 .corporate-review blockquote {
-  margin: 0;
-  color: #fff;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #d6d2cb;
   font-family: "Cormorant Garamond", "Times New Roman", serif;
-  font-size: 1.4rem;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.5;
 }
 
 .corporate-review p:last-child {
-  font-size: .85rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: 1rem;
+  font-weight: 500;
 }
 
 .corporate-review span {
+  display: block;
   color: #c6c1b8;
+  font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
-.corporate-text-link {
-  color: #e3c891;
-  text-underline-offset: .2em;
-}
-
-.corporate-text-link {
+.corporate-testimonials .corporate-text-link {
   display: inline-block;
   margin-top: 2rem;
+  color: #fff;
+  font-size: .75rem;
   font-weight: 600;
+  letter-spacing: .2em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3em;
+  text-transform: uppercase;
 }
 
-.corporate-about {
+.corporate-section.corporate-about {
   display: grid;
   gap: 2rem;
   align-items: center;
+  padding-block: 1.25rem 2.5rem;
 }
 
 .corporate-about img {
   width: 100%;
   max-height: 540px;
-  border-radius: 8px;
   object-fit: cover;
   object-position: center 30%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 .corporate-about p:last-child {
@@ -382,8 +522,8 @@
   margin-top: 2rem;
 }
 
-.corporate-closing {
-  text-align: center;
+.corporate-faq .faq-item[open] summary::after {
+  content: "-";
 }
 
 @media (max-width: 599px) {
@@ -404,22 +544,6 @@
 }
 
 @media (min-width: 600px) {
-  .corporate-logo-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .corporate-logo:last-child:nth-child(odd) {
-    grid-column: auto;
-  }
-
-  .corporate-logo:last-child:nth-child(3n+1) {
-    grid-column: 2;
-  }
-
-  .corporate-includes ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .corporate-about {
     grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
     gap: clamp(2rem, 6vw, 5rem);
@@ -427,22 +551,63 @@
 }
 
 @media (min-width: 768px) {
+  .corporate-logo-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .corporate-section {
     padding-block: 7rem;
+  }
+
+  .corporate-how-section {
+    padding-top: calc(7rem / 3);
+    padding-bottom: 3.5rem;
+  }
+
+  #pricing {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .corporate-testimonials {
+    padding-top: 1.75rem;
+  }
+
+  .corporate-section.corporate-about {
+    padding-block: 1.75rem 3.5rem;
   }
 
   .corporate-card-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .corporate-review-grid {
+    grid-template-columns: repeat(auto-fit, minmax(0, calc((100% - 2rem) / 3)));
+    justify-content: center;
+  }
 }
 
-@media (min-width: 900px) {
-  .corporate-logo-grid {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+@media (min-width: 900px), (min-width: 480px) and (orientation: landscape) {
+  .corporate-how {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1440px) {
+  .corporate-logos {
+    width: min(100% - 2.5rem, 1400px);
   }
 
-  .corporate-logo:last-child:nth-child(3n+1) {
-    grid-column: auto;
+  .corporate-logo-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(0, 2.1fr);
+  }
+
+  .corporate-logo-block img {
+    transform: translateX(-8px);
+  }
+
+  .corporate-logo-card-kingdom img {
+    width: 100%;
   }
 }
 

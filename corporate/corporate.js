@@ -2,6 +2,11 @@
   var pricing = document.getElementById('pricing');
   var video = document.querySelector('.corporate-hero-video');
 
+  document.querySelectorAll('.corporate-review').forEach(function (card) {
+    var review = card.querySelector('blockquote').textContent.trim();
+    card.hidden = !review || /^\[REVIEW[^\]]*\]$/i.test(review);
+  });
+
   if ('IntersectionObserver' in window) {
     var pricingObserver = new IntersectionObserver(function (entries) {
       if (entries[0].isIntersecting) {
