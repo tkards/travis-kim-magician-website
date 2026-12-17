@@ -583,7 +583,7 @@
 
 @media (min-width: 768px) {
   .corporate-logos {
-    margin-top: -2rem;
+    margin-top: clamp(-11rem, -15vw, -6rem);
   }
 
   .corporate-logo-grid {
