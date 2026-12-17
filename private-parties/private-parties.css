@@ -32,9 +32,33 @@
 }
 
 .private-intro {
-  max-width: 800px;
+  display: grid;
+  align-items: center;
+  gap: 2rem;
   padding-block: 2rem 5rem;
   text-align: center;
+}
+
+.private-intro #experience-title {
+  text-align: inherit;
+}
+
+.private-intro-photo {
+  position: relative;
+}
+
+.private-intro-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.private-intro-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .6) 100%);
 }
 
 .private-experiences {
@@ -89,6 +113,11 @@
 
   .private-hero-image {
     width: 100%;
+  }
+
+  .private-intro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: left;
   }
 
   .private-options {
