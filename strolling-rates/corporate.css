@@ -63,9 +63,9 @@
 
 .corporate-eyebrow {
   color: #d2b172;
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .2em;
+  font-size: clamp(.86rem, 1.05vw, 1.08rem);
+  font-weight: 600;
+  letter-spacing: .34em;
   text-transform: uppercase;
 }
 
@@ -83,27 +83,30 @@
 .corporate-page h1,
 .corporate-page h2 {
   margin: 0;
-  color: #fff;
+  color: #f6f4f1;
   font-family: "Cormorant Garamond", "Times New Roman", serif;
   font-weight: 500;
-  line-height: 1.05;
+  line-height: .98;
+  letter-spacing: -.012em;
   text-wrap: balance;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
 }
 
 .corporate-page h1 {
-  max-width: 15ch;
-  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+  max-width: 12ch;
+  font-size: clamp(3rem, 8.8vw, 7.8rem);
 }
 
 .corporate-page h2 {
-  font-size: clamp(2.55rem, 5vw, 4.1rem);
+  font-size: clamp(2rem, 5.3vw, 4.4rem);
 }
 
 .corporate-hero-subhead {
-  max-width: 35rem;
-  margin: 1.4rem 0 1.8rem;
-  color: #f3eee4;
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  max-width: 34ch;
+  margin: 1.15rem 0 1.6rem;
+  color: rgba(255, 255, 255, .9);
+  font-size: clamp(1rem, 1.65vw, 1.38rem);
+  line-height: 1.45;
 }
 
 .corporate-credibility {
@@ -124,6 +127,128 @@
   margin-top: -.75rem;
   padding-block: 0 2.8rem;
   text-align: center;
+}
+
+.corporate-logos .recognition-clients-payoff {
+  margin-top: 0;
+}
+
+.corporate-logos .recognition-venues-logos .recognition-logo {
+  overflow: visible;
+}
+
+.corporate-logos .recognition-venues-logos .recognition-logo img {
+  scale: 1.1;
+}
+
+.corporate-logos .recognition-venues-logos .recognition-logo-magic-castle img {
+  scale: 1.32;
+}
+
+.corporate-logos .recognition-venues-logos .recognition-logo-haunted {
+  margin-left: calc(.6rem * var(--logo-section-scale));
+  height: auto;
+  min-height: calc(42px * var(--logo-section-scale));
+  flex-direction: column;
+  overflow: visible;
+}
+
+.corporate-logos .recognition-venues-logos .recognition-logo-haunted img {
+  flex: none;
+  height: calc(34px * var(--logo-section-scale));
+  transform: scale(1.1);
+}
+
+.corporate-client-logos {
+  display: flex;
+  flex-direction: column;
+  gap: calc(.8rem * var(--logo-section-scale));
+}
+
+.corporate-logos .corporate-client-logos {
+  margin-top: calc(2.2rem * var(--logo-section-scale));
+}
+
+.corporate-client-logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: calc(.8rem * var(--logo-section-scale)) calc(1.4rem * var(--logo-section-scale));
+  width: 100%;
+}
+
+@media (min-width: 601px) {
+  .corporate-client-logo-row:first-child {
+    margin-top: 1rem;
+  }
+}
+
+.corporate-client-logo-row .recognition-logo-amazon,
+.corporate-client-logo-row .recognition-logo-blue-origin {
+  width: calc(120px * var(--logo-section-scale) * 1.2);
+}
+
+.corporate-client-logo-row .recognition-logo-blue-origin {
+  overflow: visible;
+}
+
+.corporate-client-logos .recognition-logo-amazon img {
+  transform: translateY(12.5%);
+}
+
+.corporate-client-logos .recognition-logo-blue-origin img {
+  transform: translateY(-10px) scale(1.9);
+  transform-origin: center bottom;
+}
+
+.corporate-client-logos .recognition-logo-block img {
+  transform: scale(.9);
+}
+
+.corporate-client-logos .recognition-logo-fred-hutch img {
+  transform: scale(1.65);
+}
+
+.corporate-client-logo-row:first-child .recognition-logo-fred-hutch {
+  margin-left: calc(.6rem * var(--logo-section-scale));
+}
+
+.corporate-client-logo-row:nth-child(2) .recognition-logo-fremont {
+  margin-left: calc(.6rem * var(--logo-section-scale));
+}
+
+.corporate-client-logo-row:nth-child(2) > .recognition-logo {
+  transform: scale(1.2);
+}
+
+@media (max-width: 600px) {
+  .corporate-client-logo-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+  }
+
+  .corporate-client-logo-row:first-child {
+    row-gap: calc(2rem * var(--logo-section-scale));
+  }
+
+  .corporate-client-logo-row .recognition-logo-amazon,
+  .corporate-client-logo-row .recognition-logo-blue-origin {
+    width: 80%;
+  }
+
+  .corporate-client-logos .recognition-logo-blue-origin img {
+    transform: translateY(-11px) scale(1.5);
+  }
+
+  .corporate-client-logos .recognition-logo-fred-hutch img {
+    transform: scale(1.4);
+  }
+
+  .corporate-client-logo-row:nth-child(2) > .recognition-logo {
+    transform: scale(1.08);
+  }
 }
 
 .corporate-logo-grid {
@@ -260,8 +385,8 @@
   min-width: 0;
   padding: 1.7rem;
   border: 1px solid rgba(210, 177, 114, .25);
-  border-radius: 8px;
-  background: #171a1f;
+  border-radius: 2px;
+  background: #111419;
 }
 
 .corporate-card h3,
@@ -288,18 +413,19 @@
 .corporate-includes h3 {
   margin: .5rem 0;
   color: #fff;
-  font-family: "Cormorant Garamond", "Times New Roman", serif;
-  font-size: 2.25rem;
-  font-weight: 500;
-  line-height: 1.1;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.32rem, 2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.14;
   text-align: center;
 }
 
 .corporate-benefit p,
 .corporate-price-card p:not(.corporate-price) {
   margin-top: .5rem;
-  font-size: 1.2rem;
-  line-height: 1.65;
+  font-size: clamp(.92rem, 1.1vw, 1.03rem);
+  font-weight: 300;
+  line-height: 1.5;
   text-align: center;
 }
 
@@ -326,7 +452,8 @@
 
 .corporate-lead {
   margin: 1.5rem 0;
-  font-size: 1.2rem;
+  font-size: clamp(.98rem, 1.2vw, 1.12rem);
+  line-height: 1.55;
 }
 
 .corporate-highlight {
@@ -340,16 +467,18 @@
 .corporate-highlight h3 {
   margin: .5rem 0;
   color: #fff;
-  font-family: "Cormorant Garamond", "Times New Roman", serif;
-  font-size: 2.25rem;
-  font-weight: 500;
-  line-height: 1.1;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.32rem, 2vw, 2rem);
+  font-weight: 400;
+  line-height: 1.14;
 }
 
 .corporate-highlight p:last-child {
   margin: 1rem 0 0;
   color: #d6d2cb;
-  font-size: 1.2rem;
+  font-size: clamp(.92rem, 1.1vw, 1.03rem);
+  font-weight: 300;
+  line-height: 1.5;
 }
 
 #pricing {
@@ -461,10 +590,12 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: #d6d2cb;
-  font-family: "Cormorant Garamond", "Times New Roman", serif;
-  font-size: clamp(1.125rem, 2vw, 1.375rem);
-  line-height: 1.5;
+  color: #f3eee4;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.02rem, 1.34vw, 1.36rem);
+  font-weight: 400;
+  line-height: 1.34;
+  text-wrap: balance;
 }
 
 .corporate-review p:last-child {
@@ -521,6 +652,11 @@
   margin-bottom: 0;
 }
 
+.corporate-about p {
+  font-size: clamp(1rem, 1.1vw, 1.15rem);
+  line-height: 1.55;
+}
+
 .corporate-section.corporate-booking {
   padding-block: clamp(3.5rem, 5vw, 4.5rem);
 }
@@ -571,6 +707,20 @@
     top: auto;
     padding-block: 1.5rem 2rem;
     transform: none;
+  }
+
+  .corporate-page h1 {
+    font-size: clamp(2.4rem, 12vw, 3.8rem);
+  }
+
+  .corporate-page h2 {
+    font-size: clamp(1.7rem, 9.6vw, 3rem);
+    line-height: 1.02;
+  }
+
+  .corporate-eyebrow {
+    font-size: .72rem;
+    letter-spacing: .2em;
   }
 }
 

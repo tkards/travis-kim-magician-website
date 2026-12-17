@@ -1674,8 +1674,9 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 }
 .experience-photo-card img{
 	width:100%;
+	aspect-ratio:8 / 5;
 	height:auto;
-	object-fit:contain;
+	object-fit:cover;
 	object-position:center;
 	border-radius:0;
 	box-shadow:none;
@@ -1862,6 +1863,12 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	margin:calc(2rem * var(--logo-section-scale)) auto 0;
 	padding:0 0.3rem;
 	text-align:center;
+}
+.recognition-cards .recognition-clients-payoff{
+	padding-top:0.8rem;
+}
+.recognition-cards .recognition-clients-logos:not(.recognition-venues-logos){
+	margin-top:calc(1.6rem * var(--logo-section-scale));
 }
 .recognition-clients-rule{
 	width:min(100%, calc(64rem * var(--logo-section-scale)));
