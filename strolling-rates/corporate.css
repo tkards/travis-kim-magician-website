@@ -30,9 +30,9 @@
 .corporate-hero-media {
   --hero-text-shadow: linear-gradient(90deg, rgba(11, 13, 16, .43), rgba(11, 13, 16, .3) 55%, transparent 70%);
   position: relative;
-  background: #0b0d10 url("../assets/corporate/hero-pike-place.jpg") center / contain no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
+  background: #0b0d10 url("../assets/New Magic Photos/gian events corporate magician travis kim strolling seattle.jpg") center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
 }
 
 .corporate-hero-video {
@@ -40,7 +40,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1920 / 947;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .corporate-hero-media::after {
