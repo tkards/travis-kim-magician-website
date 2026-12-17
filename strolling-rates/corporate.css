@@ -75,6 +75,11 @@
   padding: 1rem clamp(16px, 2.5vw, 36px);
 }
 
+.corporate-brand a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .corporate-page h1,
 .corporate-page h2 {
   margin: 0;

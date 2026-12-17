@@ -48,6 +48,10 @@
   margin-top: 2rem;
 }
 
+.private-options .corporate-card {
+  border-color: #d2b172;
+}
+
 .private-photo-placeholder {
   display: grid;
   place-items: center;
