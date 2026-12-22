@@ -124,7 +124,7 @@
 .corporate-logos {
   position: relative;
   z-index: 1;
-  margin-top: -.75rem;
+  margin-top: 1.5rem;
   padding-block: 0 2.8rem;
   text-align: center;
 }
@@ -733,7 +733,7 @@
 
 @media (min-width: 768px) {
   .corporate-logos {
-    margin-top: clamp(-11rem, -15vw, -6rem);
+    margin-top: 2.5rem;
   }
 
   .corporate-logo-grid {
@@ -810,5 +810,11 @@
   .corporate-page *::before,
   .corporate-page *::after {
     transition-duration: 0s !important;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 600px) {
+  .corporate-logos {
+    margin-top: clamp(-8rem, -8vw, -5.5rem);
   }
 }
