@@ -2,6 +2,10 @@
   margin-top: 0;
 }
 
+.wedding-page .wedding-note {
+  padding-block: 2rem 1rem;
+}
+
 .wedding-page .private-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -43,6 +47,12 @@
   mask-image: none;
 }
 
+.wedding-page .private-hero-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .wedding-page .private-hero-image h1 {
   position: absolute;
   top: auto;
@@ -55,6 +65,7 @@
   font-size: clamp(2.25rem, 6.6vw, 5.85rem);
   line-height: 1.1;
   text-wrap: balance;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, .95), 0 0 18px rgba(0, 0, 0, .8);
 }
 
 .wedding-page .private-hero-copy {
@@ -68,12 +79,19 @@
 }
 
 .wedding-page .private-hero-copy .corporate-hero-subhead {
-  width: min(42rem, 100%);
-  max-width: 42rem;
+  width: min(43rem, 100%);
+  max-width: 43rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .95), 0 0 12px rgba(0, 0, 0, .8);
 }
 
 .wedding-page .private-options .corporate-card {
   text-align: left;
+}
+
+.wedding-page .private-experiences {
+  background: transparent;
+  border-block: 0;
+  padding-top: 2rem;
 }
 
 .wedding-page .wedding-strolling-image-frame,
@@ -120,6 +138,7 @@
 
   .wedding-page .private-hero-image {
     grid-row: 1;
+    aspect-ratio: 3 / 4;
   }
 
   .wedding-page .private-hero-image h1 {
@@ -127,7 +146,7 @@
     bottom: auto;
     left: 1.25rem;
     width: calc(100% - 3.5rem);
-    max-width: none;
+    max-width: 32.125rem;
     font-size: clamp(2rem, 9.5vw, 2.5rem);
     line-height: 1.1;
     text-wrap: balance;
@@ -144,12 +163,6 @@
   .wedding-page .corporate-credibility {
     max-width: none;
     margin: 1.25rem 0 0;
-  }
-
-  .wedding-page .trusted-by-hero {
-    width: 100%;
-    margin: 2rem 0 0;
-    text-align: center;
   }
 
   .wedding-page .corporate-logos {
@@ -183,9 +196,28 @@
   }
 }
 
+@media (orientation: portrait) {
+  .wedding-page .private-hero-image {
+    aspect-ratio: 3 / 4;
+  }
+}
+
 @media (max-width: 329px) {
   .wedding-page .private-hero-copy {
+    margin-top: -6.5rem;
     padding-top: 4rem;
+  }
+}
+
+@media (min-width: 330px) and (max-width: 419px) {
+  .wedding-page .private-hero-copy {
+    margin-top: calc(-25.8vw - 1rem);
+  }
+}
+
+@media (min-width: 420px) and (max-width: 767px) {
+  .wedding-page .private-hero-copy {
+    margin-top: calc(4.5rem - 46.7vw);
   }
 }
 
