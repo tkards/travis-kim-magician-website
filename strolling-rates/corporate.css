@@ -842,6 +842,35 @@
   }
 }
 
+@media (min-width: 1140px) {
+  .strolling-rates-page .corporate-wrap {
+    width: min(100vw - 2.5rem, (100vw + 1100px) / 2);
+  }
+
+  .strolling-rates-page .corporate-experience .corporate-benefit {
+    max-width: none;
+  }
+
+  .strolling-rates-page .corporate-highlight {
+    width: min(100%, (100vw + 760px) / 2);
+  }
+
+  .strolling-rates-page .experience-photo-row {
+    width: min(100vw - 0.1rem, (100vw + 1620px) / 2);
+    max-width: none;
+  }
+
+  .strolling-rates-page .experience-photo-card {
+    max-width: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .strolling-rates-page .corporate-logos {
+    width: min(100vw - 2.5rem, (100vw + 1400px) / 2);
+  }
+}
+
 @media (orientation: portrait) and (max-width: 480px) {
   .corporate-experience .corporate-card-grid {
     grid-template-columns: 1fr;
