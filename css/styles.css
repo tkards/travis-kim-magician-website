@@ -1139,7 +1139,7 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	}
 
 	.experience-photo-card {
-		width: min(92vw, 640px);
+		width: 100%;
 	}
 
 	.magic-castle-feature,
@@ -1305,11 +1305,11 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	}
 
 	.experience-photo-row {
-		grid-template-columns: 1fr;
-		gap: 1.8rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(0.65rem, 2vw, 1.2rem);
 		width: 100%;
 		margin: 1.1rem auto 0;
-		padding: 0;
+		padding: 0 clamp(10px, 2vw, 18px);
 		justify-items: center;
 		justify-content: center;
 		transform: none;
@@ -1527,7 +1527,7 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	}
 }
 
-@media (orientation: portrait) and (min-width: 701px) {
+@media (orientation: portrait) and (max-width: 480px) {
 	.experience-intro {
 		padding: 20px 0 30px;
 	}
@@ -1550,7 +1550,7 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	}
 
 	.experience-photo-card {
-		width: min(92vw, 740px);
+		width: 100%;
 	}
 
 	.experience-photo-copy,
@@ -1670,6 +1670,8 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 .experience-photo-card{
 	position:relative;
 	width:100%;
+	max-width:420px;
+	justify-self:center;
 	overflow:hidden;
 }
 .experience-photo-card img{
@@ -1771,7 +1773,8 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
 	gap:clamp(1.2rem,2.2vw,2.1rem);
 	align-items:center;
-	width:min(100%, 1240px);
+	width:min(100%, 900px);
+	max-width:900px;
 	margin:0 auto 3.2rem;
 }
 .recognition-featured-content{
@@ -1793,11 +1796,18 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	width:min(100%, 1240px);
 	margin:0 auto;
 	padding:0;
-	align-items:start;
+	align-items:stretch;
 }
 .recognition-card{
+	display:grid;
+	grid-template-rows:auto auto auto 1fr;
+	width:100%;
+	max-width:420px;
+	height:100%;
 	margin:0;
+	justify-self:center;
 	text-align:left;
+	min-width:0;
 }
 .recognition-card-media{
 	position:relative;
@@ -1808,6 +1818,8 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 }
 .recognition-card-media-featured{
 	aspect-ratio:16/10;
+	width:100%;
+	max-width:520px;
 }
 .recognition-card-media img{
 	width:100%;
@@ -2208,19 +2220,19 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	}
 
 	.experience-photo-row {
-		grid-template-columns: 1fr;
-		gap: 1.8rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(0.75rem, 2vw, 1.5rem);
 		width: 100%;
 		margin: 1.1rem auto 0;
-		padding: 0;
-		justify-items: center;
+		padding: 0 clamp(10px, 2vw, 20px);
+		justify-items: stretch;
 		justify-content: center;
 		margin-left: 0;
 		transform: none;
 	}
 
 	.experience-photo-card {
-		width: min(92vw, 640px);
+		width: 100%;
 	}
 
 	.experience-photo-caption {
@@ -2473,16 +2485,26 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	}
 
 	.recognition-card-row {
-		grid-template-columns: 1fr;
-		gap: clamp(3rem, 6vw, 4rem);
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(0.65rem, 1.8vw, 1.1rem);
 		width: 100%;
 		margin: 0 auto;
 		padding: 0;
+		align-items:stretch;
 	}
 
 	.recognition-card {
+		grid-template-rows:auto;
+		width: 100%;
+		max-width: 420px;
+		justify-self: center;
 		text-align: left;
 	}
+
+	.recognition-card-copy {
+		min-height:5.2em;
+	}
+
 
 	.recognition-card-media,
 	.recognition-card-media-featured {
@@ -2532,6 +2554,13 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 	}
 }
 
+@media (orientation: portrait) and (max-width: 480px) {
+	.recognition-card-row {
+		grid-template-columns: 1fr;
+		gap: clamp(3rem, 6vw, 4rem);
+	}
+}
+
 @media (max-width: 600px) {
 	.recognition-intro {
 		padding: 0.65rem clamp(12px, 4.5vw, 16px) 1.1rem;
@@ -2560,6 +2589,134 @@ header, main, footer, .hero, .container, .about, .gallery, .testimonials, .site-
 
 	.recognition-card-row {
 		gap: clamp(3rem, 9vw, 4rem);
+	}
+}
+
+/* Keep the featured recognition block compact at tablet and square widths. */
+@media (min-width: 481px) and (max-width: 900px) {
+	.recognition-featured-card {
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		gap: clamp(1rem, 2.5vw, 1.8rem);
+		width: min(100%, 900px);
+		max-width: 900px;
+		margin: 0 auto clamp(2.25rem, 5vw, 3rem);
+		align-items: center;
+	}
+
+	.recognition-featured-card .recognition-card-media-featured {
+		aspect-ratio: 16 / 10 !important;
+		width: 100%;
+		max-width: 100%;
+		height: auto;
+	}
+
+	.recognition-featured-content {
+		text-align: left;
+	}
+}
+
+@media (max-width: 480px) {
+	.recognition-featured-card {
+		grid-template-columns: 1fr;
+		gap: 0;
+		width: min(100%, 420px);
+		max-width: 420px;
+	}
+}
+
+.recognition-featured-card .recognition-card-media-featured {
+	aspect-ratio:16 / 10 !important;
+}
+
+@media (max-width:480px) {
+	.recognition-featured-card .recognition-card-media-featured {
+		aspect-ratio:4 / 3 !important;
+	}
+}
+
+@media (min-width:481px) and (max-width:954px) {
+	.recognition-featured-card {
+		grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+		gap:clamp(1rem,2.5vw,1.8rem);
+		width:min(100%,900px);
+		max-width:900px;
+		margin:0 auto clamp(2.25rem,5vw,3rem);
+		align-items:center;
+	}
+
+	.recognition-featured-content {
+		text-align:left;
+	}
+
+	.recognition-featured-card .recognition-card-media-featured {
+		aspect-ratio:16/10 !important;
+		width:100%;
+		max-width:520px;
+		height:auto;
+	}
+
+	.recognition-card-row {
+		grid-template-columns:repeat(3,minmax(0,1fr));
+		gap:clamp(0.65rem,1.8vw,1.1rem);
+		width:min(100%,1240px);
+		max-width:1240px;
+		margin:0 auto;
+		padding:0;
+		transform:none;
+	}
+
+	.recognition-card {
+		width:100%;
+		max-width:420px;
+		justify-self:center;
+		text-align:left;
+	}
+
+	.recognition-card-media {
+		aspect-ratio:4/5;
+		width:100%;
+		max-width:420px;
+	}
+}
+
+@media (orientation:portrait) and (max-width:480px) {
+	.recognition-card-row {
+		grid-template-columns:1fr;
+		gap:clamp(3rem,6vw,4rem);
+	}
+}
+
+@media (min-width:481px) {
+	.experience-photo-row {
+		grid-template-columns:repeat(3,minmax(0,1fr));
+		gap:clamp(.75rem,2vw,1.2rem);
+		width:min(100%,1620px);
+		max-width:1620px;
+		margin:1.35rem auto 0;
+		padding:0 clamp(.9rem,2.1vw,1.6rem);
+		justify-items:stretch;
+		justify-content:center;
+		margin-left:0;
+		transform:none;
+	}
+
+	.experience-photo-card {
+		width:100%;
+		max-width:420px;
+		justify-self:center;
+	}
+}
+
+@media (orientation:portrait) and (max-width:480px) {
+	.experience-photo-row {
+		grid-template-columns:1fr;
+		gap:1.8rem;
+		width:100%;
+		margin:1.1rem auto 0;
+		padding:0;
+		justify-items:center;
+		margin-left:0;
+		transform:none;
 	}
 }
 
@@ -3389,8 +3546,8 @@ cite{font-weight:600;color:#ccc;margin-top:10px;display:block}
 	}
 }
 
-/* THE EXPERIENCE: switch to stacked layout before cards become cramped. */
-@media (min-width: 761px) and (max-width: 1120px) {
+/* THE EXPERIENCE: switch to stacked layout only for narrow portrait phones. */
+@media (orientation: portrait) and (max-width: 480px) {
 	.experience-photo-row {
 		grid-template-columns: 1fr;
 		gap: clamp(1.9rem, 3vw, 2.4rem);
@@ -3411,6 +3568,47 @@ cite{font-weight:600;color:#ccc;margin-top:10px;display:block}
 	.experience-photo-copy,
 	.experience-photo-copy-wide {
 		max-width: 52ch;
+	}
+}
+
+/* Final experience-row guards keep the three-photo layout on tablets, square screens, and wider screens. */
+@media (min-width: 481px) {
+	.experience-photo-row {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(1.25rem, 3.5vw, 3.6rem);
+		width: min(calc(100vw - 0.1rem), 1620px);
+		max-width: none;
+		margin: 1.35rem 0 0;
+		padding: 0 clamp(0.9rem, 2.1vw, 1.6rem);
+		justify-items: stretch;
+		justify-content: center;
+		margin-left: 50%;
+		transform: translateX(-50%);
+	}
+
+	.experience-photo-card {
+		width: 100%;
+		max-width: 420px;
+		justify-self: center;
+	}
+}
+
+@media (orientation: portrait) and (max-width: 480px) {
+	.experience-photo-row {
+		grid-template-columns: 1fr;
+		gap: 1.8rem;
+		width: 100%;
+		max-width: 100%;
+		margin: 1.1rem auto 0;
+		padding: 0;
+		justify-items: center;
+		justify-content: center;
+		margin-left: 0;
+		transform: none;
+	}
+
+	.experience-photo-card {
+		width: min(92vw, 640px);
 	}
 }
 

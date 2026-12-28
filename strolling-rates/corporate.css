@@ -828,6 +828,32 @@
   }
 }
 
+@media (min-width: 481px) {
+  .corporate-experience .corporate-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.75rem, 2vw, 1.2rem);
+    width: 100%;
+  }
+
+  .corporate-experience .corporate-benefit {
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 480px) {
+  .corporate-experience .corporate-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .corporate-experience .corporate-benefit {
+    width: min(100%, 420px);
+    max-width: 420px;
+    justify-self: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .corporate-page *,
   .corporate-page *::before,
