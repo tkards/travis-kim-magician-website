@@ -61,6 +61,34 @@
   transform: translateY(calc(-50% + clamp(2.52rem, 5.775vw, 4.62rem)));
 }
 
+.strolling-hero-scroll {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 1rem;
+}
+
+.strolling-hero-scroll .hero-scroll-arrow {
+  display: flex;
+  margin: 0;
+}
+
+@media (max-width: 767px), (orientation: landscape) and (max-height: 500px) {
+  .strolling-hero-scroll {
+    display: none;
+  }
+}
+
+@media (min-width: 1600px) and (min-height: 600px) {
+  .strolling-hero-scroll {
+    position: absolute;
+    top: min(100vh - 7.75rem, 100% - 7.75rem);
+    left: 50%;
+    z-index: 2;
+    padding: 0;
+    transform: translateX(-50%);
+  }
+}
+
 .corporate-eyebrow {
   color: #d2b172;
   font-size: clamp(.86rem, 1.05vw, 1.08rem);
@@ -379,6 +407,14 @@
   padding-top: 2.5rem;
 }
 
+.strolling-rates-page .corporate-section.corporate-experience {
+  padding-top: 1.25rem;
+}
+
+.strolling-rates-page #corporate-benefits-title {
+  text-align: center;
+}
+
 #experience-title {
   text-align: center;
 }
@@ -589,6 +625,10 @@
   text-align: center;
 }
 
+.strolling-rates-page .corporate-section.corporate-testimonials {
+  padding-bottom: 2rem;
+}
+
 .corporate-review-grid {
   grid-auto-rows: 1fr;
   align-items: stretch;
@@ -732,6 +772,10 @@
     transform: none;
   }
 
+  .strolling-rates-page .corporate-hero-content {
+    padding-bottom: 1rem;
+  }
+
   .corporate-page h1 {
     font-size: clamp(2.4rem, 12vw, 3.8rem);
   }
@@ -771,6 +815,10 @@
     padding-top: 3.5rem;
   }
 
+  .strolling-rates-page .corporate-section.corporate-experience {
+    padding-top: 1.75rem;
+  }
+
   .corporate-section.corporate-faq-section {
     padding-top: 3.5rem;
   }
@@ -788,6 +836,10 @@
   .corporate-section.corporate-testimonials {
     padding-top: 1.75rem;
     padding-bottom: 6rem;
+  }
+
+  .strolling-rates-page .corporate-section.corporate-testimonials {
+    padding-bottom: 3.25rem;
   }
 
   .corporate-section.corporate-about {
@@ -884,6 +936,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .strolling-hero-scroll .hero-scroll-arrow-icon {
+    animation: none;
+  }
+
   .corporate-page *,
   .corporate-page *::before,
   .corporate-page *::after {
