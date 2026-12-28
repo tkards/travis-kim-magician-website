@@ -30,7 +30,7 @@
 .corporate-hero-media {
   --hero-text-shadow: linear-gradient(90deg, rgba(11, 13, 16, .43), rgba(11, 13, 16, .3) 55%, transparent 70%);
   position: relative;
-  background: #0b0d10 url("../assets/New Magic Photos/gian events corporate magician travis kim strolling seattle.jpg") center / cover no-repeat;
+  background: #0b0d10 url("../assets/optimized/New%20Magic%20Photos/gian%20events%20corporate%20magician%20travis%20kim%20strolling%20seattle-2000.webp") center / cover no-repeat;
   -webkit-mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 75%, transparent 100%);
 }
@@ -841,3 +841,8 @@
     margin-top: clamp(-8rem, -8vw, -5.5rem);
   }
 }
+
+
+@media (max-width: 600px) { .corporate-hero-media { background-image: url("../assets/optimized/New%20Magic%20Photos/gian%20events%20corporate%20magician%20travis%20kim%20strolling%20seattle-600.webp"); } }
+@media (min-width: 601px) and (max-width: 1199px) { .corporate-hero-media { background-image: url("../assets/optimized/New%20Magic%20Photos/gian%20events%20corporate%20magician%20travis%20kim%20strolling%20seattle-1200.webp"); } }
+@media (min-width: 1200px) { .corporate-hero-media { background-image: url("../assets/optimized/New%20Magic%20Photos/gian%20events%20corporate%20magician%20travis%20kim%20strolling%20seattle-2000.webp"); } }
