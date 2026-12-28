@@ -129,6 +129,29 @@
   text-align: center;
 }
 
+.trusted-by-hero {
+  width: 100vw;
+  margin: 2rem 0 0;
+  text-align: center;
+}
+
+.corporate-page .trusted-by-hero {
+  margin-top: 2rem;
+}
+
+.wedding-page .trusted-by-hero,
+.private-party-page .trusted-by-hero {
+  margin-left: min(-1.25rem, calc((1100px - 100vw) / 2));
+}
+
+.strolling-rates-page .trusted-by-hero {
+  margin-left: calc(50% - 50vw);
+}
+
+.strolling-rates-page .corporate-logos {
+  margin-top: 0;
+}
+
 .corporate-logos .recognition-clients-payoff {
   margin-top: 0;
 }

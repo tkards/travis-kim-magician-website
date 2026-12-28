@@ -1,0 +1,135 @@
+.wedding-page .corporate-logos {
+  margin-top: 0;
+}
+
+.wedding-page .private-options .corporate-card {
+  text-align: left;
+}
+
+.wedding-page .wedding-strolling-image-frame,
+.wedding-page .wedding-finale-image-frame {
+  aspect-ratio: 7 / 9;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.wedding-page .private-options .wedding-strolling-image,
+.wedding-page .private-options .wedding-finale-image {
+  width: 100%;
+  height: 100%;
+  margin-bottom: 0;
+  object-fit: cover;
+}
+
+.wedding-page .private-options .wedding-strolling-image {
+  object-position: center top;
+}
+
+.wedding-page .private-options .wedding-finale-image {
+  object-position: right bottom;
+  transform: scale(1.03);
+  transform-origin: right bottom;
+}
+
+@media (max-width: 767px) {
+  .wedding-page .corporate-brand {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: 100%;
+  }
+
+  .wedding-page .private-hero {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .wedding-page .private-hero-copy {
+    display: contents;
+  }
+
+  .wedding-page .private-hero-image {
+    position: relative;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .wedding-page .private-hero-image::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to bottom, transparent 30%, rgba(11, 13, 16, .42) 52%, rgba(11, 13, 16, .98) 100%);
+    content: "";
+    pointer-events: none;
+  }
+
+  .wedding-page .private-hero-copy > h1 {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 2;
+    align-self: end;
+    margin: 0 1.25rem 2.5rem;
+  }
+
+  .wedding-page .corporate-hero-subhead {
+    position: relative;
+    z-index: 2;
+    grid-column: 1;
+    grid-row: 2;
+    max-width: none;
+    margin: -1rem 1.25rem 0;
+  }
+
+  .wedding-page .corporate-credibility {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: none;
+    margin: 1.25rem 1.25rem 0;
+  }
+
+  .wedding-page .trusted-by-hero {
+    grid-column: 1;
+    grid-row: 4;
+    width: 100%;
+    margin: 2rem 0 0;
+    text-align: center;
+  }
+
+  .wedding-page .corporate-logos {
+    margin-top: 0;
+  }
+
+  .wedding-page .corporate-logo:not(.corporate-logo-fred) img {
+    max-width: 115px;
+    max-height: 46px;
+  }
+
+  .wedding-page .corporate-logo-meta img {
+    max-width: 145px;
+  }
+
+  .wedding-page .corporate-logo-card-kingdom img {
+    max-width: 195px;
+  }
+
+  .wedding-page .corporate-logo-atlassian {
+    height: 68px;
+  }
+
+  .wedding-page .corporate-logo-row img {
+    height: 44px;
+    transform: none;
+  }
+
+  .wedding-page .corporate-logo-row .corporate-logo-sbp img {
+    transform: scale(1.05);
+  }
+}
